@@ -34,7 +34,7 @@ Muğla'nın geniş ve dağınık coğrafyasında (13 ilçe, yüzlerce mahalle), 
 
 ### Kurulum
 ```bash
-git clone https://github.com/[Kullanıcı_Adı]/mugla-akilli-goz.git
+git clone https://github.com/berzanunsal1621-max/mugla-akilli-goz.git
 cd mugla-akilli-goz
 pip install -r requirements.txt
 ```
@@ -56,9 +56,9 @@ Ardından magyıcınızdan `http://localhost:8050` adresini açın.
 | **Video İşleme** | OpenCV & ffmpeg |
 | **Raporlama** | FPDF2 |
 
-## Yazarlar
+## Geliştirici
 
-**Muğla Akıllı Şehir Ekibi — Hackathon 2026**
+**Berzan Ünsal — Muğla Akıllı Şehir Hackathonu 2026**
 
 - Gemini AI ve Dash Framework kullanılarak Muğla Akıllı Şehir Hackathonu için geliştirilmiştir.
 

@@ -2326,7 +2326,7 @@ def generate_pdf_report(n_clicks, road_data, facilities_data, pop_data,
         elif video_data and video_data.get("metadata", {}).get("dataset_name"):
             road_name = video_data["metadata"]["dataset_name"].replace(" ", "_")
         date_str = datetime.now().strftime("%Y%m%d")
-        filename = f"Muğla Akıllı Göz_Report_{road_name}_{date_str}.pdf"
+        filename = f"MAG_Report_{road_name}_{date_str}.pdf"
 
         summary = get_report_summary(cba_results, sensitivity_results, equity_results)
         return (
@@ -2451,7 +2451,7 @@ def export_csv(n_clicks, cba_results, road_data):
     if road_data and road_data.get("name"):
         road_name = road_data["name"].replace(" ", "_")
     date_str = datetime.now().strftime("%Y%m%d")
-    return dcc.send_data_frame(df.to_csv, f"Muğla Akıllı Göz_Cashflows_{road_name}_{date_str}.csv", index=False, sep=";", decimal=",")
+    return dcc.send_data_frame(df.to_csv, f"MAG_Cashflows_{road_name}_{date_str}.csv", index=False, sep=";", decimal=",")
 
 
 # --- Step 7: Report Preview ---
@@ -2486,10 +2486,3 @@ def show_report_summary(cba_results, current_step):
 
 if __name__ == "__main__":
     app.run(debug=True, port=8050)
-  
- 
-   
- 
-   
- 
- 

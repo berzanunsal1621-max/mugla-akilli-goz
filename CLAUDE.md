@@ -1,9 +1,7 @@
-# TARA: Transport Assessment & Road Appraisal
+# Muğla Akıllı Göz
 
 ## Project Overview
-TARA is an AI agent for road project appraisal, built for the Anthropic Claude Code Hackathon (Feb 10-16, 2026). It autonomously gathers data, assesses road condition, runs economic analysis, and produces professional reports.
-
-**Tagline:** "From road data to investment decision — in minutes, not months."
+Berzan Ünsal developed this dashboard for the 2026 Muğla Smart City Hackathon. It combines dashcam analysis, GPX data and interactive road condition maps.
 
 ## Architecture
 - **Frontend:** Dash (Plotly) with 7-step wizard + persistent map

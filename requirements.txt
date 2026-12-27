@@ -1,4 +1,4 @@
-# TARA: Transport Assessment & Road Appraisal
+# Muğla Akıllı Göz
 # Dependencies (version numbers removed for maximum python compatibility)
 
 # Web UI (Dash)
