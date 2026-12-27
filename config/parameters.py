@@ -1,5 +1,5 @@
 """
-TARA Default Parameters for Mugla, Turkey
+Muğla Akıllı Göz Default Parameters for Mugla, Turkey
 Source: KGM (Karayollari Genel Mudurlugu) 2024, HDM-4 Model, Turkey Ministry of Transport
 """
 
