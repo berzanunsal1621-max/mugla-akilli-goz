@@ -1,5 +1,5 @@
 """
-TARA Deterioration Modeling
+Muğla Akıllı Göz Deterioration Modeling
 Predicts IRI progression over time for do-nothing vs with-project scenarios.
 Uses HDM-4 style exponential deterioration with Turkey-calibrated coefficients.
 
@@ -12,11 +12,11 @@ import plotly.graph_objects as go
 from typing import Optional
 
 from output.charts import (
-    TARA_COLORS,
-    TARA_COST_COLOR,
-    TARA_BENEFIT_COLOR,
-    TARA_NPV_COLOR,
-    _apply_tara_layout,
+    MAG_COLORS,
+    MAG_COST_COLOR,
+    MAG_BENEFIT_COLOR,
+    MAG_NPV_COLOR,
+    _apply_mag_layout,
 )
 
 
@@ -263,7 +263,7 @@ def create_deterioration_chart(
         y=iri_do_nothing.tolist(),
         mode="lines",
         name="Do-Nothing",
-        line=dict(color=TARA_COST_COLOR, width=3),
+        line=dict(color=MAG_COST_COLOR, width=3),
         hovertemplate="Year %{x}: IRI %{y:.1f} m/km<extra>Do-Nothing</extra>",
     ))
 
@@ -273,7 +273,7 @@ def create_deterioration_chart(
         y=iri_with_project.tolist(),
         mode="lines",
         name="With-Project",
-        line=dict(color=TARA_BENEFIT_COLOR, width=3),
+        line=dict(color=MAG_BENEFIT_COLOR, width=3),
         hovertemplate="Year %{x}: IRI %{y:.1f} m/km<extra>With-Project</extra>",
     ))
 
@@ -297,7 +297,7 @@ def create_deterioration_chart(
             y=maint_iris,
             mode="markers",
             name="Periodic Maintenance",
-            marker=dict(color=TARA_NPV_COLOR, size=10, symbol="diamond"),
+            marker=dict(color=MAG_NPV_COLOR, size=10, symbol="diamond"),
             hovertemplate="Year %{x}: Maintenance reset to IRI %{y:.1f}<extra></extra>",
         ))
 
@@ -327,7 +327,7 @@ def create_deterioration_chart(
         annotation_font=dict(size=9, color="#8a8578"),
     )
 
-    _apply_tara_layout(
+    _apply_mag_layout(
         fig,
         title=dict(
             text="Road Deterioration Forecast - IRI Over Time",

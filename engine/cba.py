@@ -1,5 +1,5 @@
 """
-TARA Cost-Benefit Analysis Engine
+Muğla Akıllı Göz Cost-Benefit Analysis Engine
 Calculates NPV, EIRR, BCR, and year-by-year cashflows for road investment appraisal.
 """
 

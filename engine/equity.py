@@ -1,5 +1,5 @@
 """
-TARA Equity Scoring Engine
+Muğla Akıllı Göz Equity Scoring Engine
 Calculates equity impact scores for road investments based on accessibility,
 population benefit, poverty impact, and facility access.
 """

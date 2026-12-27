@@ -1,5 +1,5 @@
 """
-TARA Sensitivity Analysis Engine
+Muğla Akıllı Göz Sensitivity Analysis Engine
 Tests how CBA results change when key input variables are varied.
 """
 

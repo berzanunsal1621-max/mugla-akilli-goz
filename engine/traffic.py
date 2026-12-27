@@ -1,5 +1,5 @@
 """
-TARA Traffic Forecasting Engine
+Muğla Akıllı Göz Traffic Forecasting Engine
 Forecasts traffic growth over the analysis period and calculates generalised cost changes.
 """
 
