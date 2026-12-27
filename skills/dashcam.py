@@ -1,5 +1,5 @@
 """
-TARA Dashcam Analysis
+Muğla Akıllı Göz Dashcam Analysis
 Analyses road condition from dashcam video or images using Claude Vision API.
 Extracts frames from video, sends to Vision API, aggregates condition scores.
 """

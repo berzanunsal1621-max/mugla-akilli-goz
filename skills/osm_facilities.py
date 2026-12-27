@@ -1,5 +1,5 @@
 """
-TARA OSM Facilities Skill
+Muğla Akıllı Göz OSM Facilities Skill
 Finds health facilities, schools, markets, and other amenities near a road corridor.
 Uses the Overpass API.
 """
@@ -139,7 +139,7 @@ def find_facilities(
                 OVERPASS_URL,
                 data={"data": query},
                 timeout=timeout,
-                headers={"User-Agent": "TARA Transport Assessment Agent/1.0"}
+                headers={"User-Agent": "MuglaAkilliGoz/1.0"}
             )
             response.raise_for_status()
             data = response.json()

@@ -1,5 +1,5 @@
 """
-TARA WorldPop Population Skill
+Muğla Akıllı Göz WorldPop Population Skill
 Fetches corridor population data from WorldPop (REST API first, local GeoTIFF fallback).
 Used for equity analysis and corridor context in road appraisals.
 """

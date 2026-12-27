@@ -1,5 +1,5 @@
 """
-TARA Kontur Population Skill
+Muğla Akıllı Göz Kontur Population Skill
 Local population lookup using Kontur H3 hexagon data.
 Falls back to WorldPop API if Kontur file is not present.
 

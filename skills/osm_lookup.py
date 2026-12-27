@@ -1,5 +1,5 @@
 """
-TARA OSM Road Lookup Skill
+Muğla Akıllı Göz OSM Road Lookup Skill
 Finds roads on OpenStreetMap and extracts geometry, attributes, and metadata.
 Uses the Overpass API (free, no key required).
 """
@@ -119,7 +119,7 @@ def _execute_overpass_query(query: str, timeout: int = 30) -> Optional[dict]:
             OVERPASS_URL,
             data={"data": query},
             timeout=timeout,
-            headers={"User-Agent": "TARA Transport Assessment Agent/1.0"}
+            headers={"User-Agent": "MuglaAkilliGoz/1.0"}
         )
         response.raise_for_status()
         return response.json()
@@ -142,7 +142,7 @@ def _search_with_nominatim_fallback(road_name: str, country: str, timeout: int) 
             nominatim_url, 
             params=params, 
             timeout=10,
-            headers={"User-Agent": "TARA Transport Assessment Agent/1.0"}
+            headers={"User-Agent": "MuglaAkilliGoz/1.0"}
         )
         response.raise_for_status()
         results = response.json()
