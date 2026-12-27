@@ -9,7 +9,7 @@ from typing import Optional
 
 
 # --- Muğla Akıllı Göz Brand Colours ---
-Muğla Akıllı Göz_COLORS = [
+MAG_COLORS = [
     "#2d5f4a",  # primary green
     "#3d8b6e",  # light green
     "#9a6b2f",  # amber
@@ -19,12 +19,12 @@ Muğla Akıllı Göz_COLORS = [
     "#c4956a",  # tan
 ]
 
-Muğla Akıllı Göz_COST_COLOR = "#a83a2f"     # red for costs
-Muğla Akıllı Göz_BENEFIT_COLOR = "#2d5f4a"  # green for benefits
-Muğla Akıllı Göz_NPV_COLOR = "#9a6b2f"     # amber for NPV line
+MAG_COST_COLOR = "#a83a2f"     # red for costs
+MAG_BENEFIT_COLOR = "#2d5f4a"  # green for benefits
+MAG_NPV_COLOR = "#9a6b2f"     # amber for NPV line
 
 # --- Global Chart Layout ---
-Muğla Akıllı Göz_CHART_LAYOUT = dict(
+MAG_CHART_LAYOUT = dict(
     font=dict(family="Source Sans 3, sans-serif", size=12, color="#2c2a26"),
     paper_bgcolor="white",
     plot_bgcolor="white",
@@ -45,7 +45,7 @@ Muğla Akıllı Göz_CHART_LAYOUT = dict(
 
 def _apply_mag_layout(fig: go.Figure, **overrides) -> go.Figure:
     """Apply Muğla Akıllı Göz chart layout with optional overrides."""
-    layout = {**Muğla Akıllı Göz_CHART_LAYOUT, **overrides}
+    layout = {**MAG_CHART_LAYOUT, **overrides}
     fig.update_layout(**layout)
     return fig
 
@@ -98,7 +98,7 @@ def create_tornado_chart(sensitivity_results: dict) -> go.Figure:
         x=low_impacts,
         orientation="h",
         name="Downside",
-        marker_color=Muğla Akıllı Göz_COST_COLOR,
+        marker_color=MAG_COST_COLOR,
         hovertemplate="$%{x:,.0f}<extra>Downside</extra>",
     ))
 
@@ -107,7 +107,7 @@ def create_tornado_chart(sensitivity_results: dict) -> go.Figure:
         x=high_impacts,
         orientation="h",
         name="Upside",
-        marker_color=Muğla Akıllı Göz_BENEFIT_COLOR,
+        marker_color=MAG_BENEFIT_COLOR,
         hovertemplate="$%{x:,.0f}<extra>Upside</extra>",
     ))
 
@@ -186,9 +186,9 @@ def create_waterfall_chart(cba_results: dict) -> go.Figure:
         y=values,
         measure=measure,
         connector={"line": {"color": "#ddd9d1"}},
-        increasing={"marker": {"color": Muğla Akıllı Göz_BENEFIT_COLOR}},
-        decreasing={"marker": {"color": Muğla Akıllı Göz_COST_COLOR}},
-        totals={"marker": {"color": Muğla Akıllı Göz_NPV_COLOR}},
+        increasing={"marker": {"color": MAG_BENEFIT_COLOR}},
+        decreasing={"marker": {"color": MAG_COST_COLOR}},
+        totals={"marker": {"color": MAG_NPV_COLOR}},
         textposition="outside",
         text=[f"${v:,.0f}" if v != 0 else "" for v in values],
         hovertemplate="$%{y:,.0f}<extra>%{x}</extra>",
@@ -233,7 +233,7 @@ def create_traffic_growth_chart(cba_results: dict) -> go.Figure:
         x=years, y=total_adt,
         mode="lines+markers",
         name="Total ADT",
-        line=dict(color=Muğla Akıllı Göz_BENEFIT_COLOR, width=3),
+        line=dict(color=MAG_BENEFIT_COLOR, width=3),
         marker=dict(size=4),
         hovertemplate="%{y:,.0f} vpd<extra>Total ADT</extra>",
     ))
@@ -248,7 +248,7 @@ def create_traffic_growth_chart(cba_results: dict) -> go.Figure:
 
     # Capacity line
     fig.add_hline(
-        y=capacity, line_dash="dash", line_color=Muğla Akıllı Göz_COST_COLOR,
+        y=capacity, line_dash="dash", line_color=MAG_COST_COLOR,
         annotation_text=f"Capacity ({capacity:,} vpd)",
         annotation_position="top right",
     )
@@ -309,11 +309,11 @@ def create_cashflow_chart(cba_results: dict) -> go.Figure:
 
     fig = go.Figure()
 
-    fig.add_trace(go.Bar(x=years, y=construction, name="Construction", marker_color=Muğla Akıllı Göz_COST_COLOR,
+    fig.add_trace(go.Bar(x=years, y=construction, name="Construction", marker_color=MAG_COST_COLOR,
                          hovertemplate="$%{y:,.0f}<extra>Construction</extra>"))
     fig.add_trace(go.Bar(x=years, y=maintenance, name="Net Maintenance", marker_color="#c4956a",
                          hovertemplate="$%{y:,.0f}<extra>Maintenance</extra>"))
-    fig.add_trace(go.Bar(x=years, y=voc, name="VOC Savings", marker_color=Muğla Akıllı Göz_BENEFIT_COLOR,
+    fig.add_trace(go.Bar(x=years, y=voc, name="VOC Savings", marker_color=MAG_BENEFIT_COLOR,
                          hovertemplate="$%{y:,.0f}<extra>VOC Savings</extra>"))
     fig.add_trace(go.Bar(x=years, y=vot, name="Time Savings", marker_color="#3a5a80",
                          hovertemplate="$%{y:,.0f}<extra>Time Savings</extra>"))
@@ -324,7 +324,7 @@ def create_cashflow_chart(cba_results: dict) -> go.Figure:
         x=years, y=cumulative_npv,
         mode="lines+markers",
         name="Cumulative NPV",
-        line=dict(color=Muğla Akıllı Göz_NPV_COLOR, width=3),
+        line=dict(color=MAG_NPV_COLOR, width=3),
         marker=dict(size=4),
         yaxis="y2",
         hovertemplate="$%{y:,.0f}<extra>Cumulative NPV</extra>",
@@ -364,12 +364,12 @@ def create_scenario_chart(sensitivity_results: dict) -> go.Figure:
 
     names = ["Base Case"]
     npvs = [base.get("npv", 0)]
-    colors = [Muğla Akıllı Göz_COLORS[3]]  # blue
+    colors = [MAG_COLORS[3]]  # blue
 
     scenario_config = [
-        ("optimistic", "Optimistic", Muğla Akıllı Göz_BENEFIT_COLOR),
-        ("pessimistic", "Pessimistic", Muğla Akıllı Göz_NPV_COLOR),
-        ("worst_case", "Worst Case", Muğla Akıllı Göz_COST_COLOR),
+        ("optimistic", "Optimistic", MAG_BENEFIT_COLOR),
+        ("pessimistic", "Pessimistic", MAG_NPV_COLOR),
+        ("worst_case", "Worst Case", MAG_COST_COLOR),
     ]
 
     for key, label, color in scenario_config:
