@@ -134,7 +134,7 @@ def extract_frames(
     clip_filename, and optionally clip_timestamp/video_start_time.
     """
     if output_dir is None:
-        output_dir = "/tmp/tara_frames"
+        output_dir = "/tmp/mag_frames"
 
     # Clear and recreate output dir
     if os.path.exists(output_dir):

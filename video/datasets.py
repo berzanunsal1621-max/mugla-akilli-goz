@@ -1,4 +1,4 @@
-"""TARA video dataset scanner — discovers valid dashcam datasets in data/videos/."""
+"""Muğla Akıllı Göz video dataset scanner — discovers valid dashcam datasets in data/videos/."""
 
 import os
 from typing import Any

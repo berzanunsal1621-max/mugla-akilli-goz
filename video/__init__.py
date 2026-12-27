@@ -1,4 +1,4 @@
-"""TARA dashcam video analysis pipeline."""
+"""Muğla Akıllı Göz dashcam video analysis pipeline."""
 
 from video.video_pipeline import run_pipeline
 from video.gps_utils import parse_gpx_folder

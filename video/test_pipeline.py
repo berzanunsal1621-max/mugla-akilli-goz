@@ -182,7 +182,7 @@ def run_checks(geojson: dict, pipeline_result: dict = None) -> int:
         from video.video_pipeline import run_pipeline
 
         # Test 1: Too many clips (>30) — create temp dir with 31 tiny files
-        tmp = tempfile.mkdtemp(prefix="tara_size_test_")
+        tmp = tempfile.mkdtemp(prefix="mag_size_test_")
         for i in range(101):
             with open(os.path.join(tmp, f"clip_{i:03d}.mp4"), "wb") as f:
                 f.write(b"\x00" * 100)
@@ -249,7 +249,7 @@ def run_checks(geojson: dict, pipeline_result: dict = None) -> int:
 def main():
     """Run the pipeline and validate output."""
     print("=" * 50)
-    print("TARA Video Pipeline Validator (12 checks)")
+    print("Muğla Akıllı Göz Video Pipeline Validator (12 checks)")
     print("=" * 50)
 
     # Check test data exists
