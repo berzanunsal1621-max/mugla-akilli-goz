@@ -1,5 +1,5 @@
 """
-TARA Agent Orchestrator
+Muğla Akıllı Göz Agent Orchestrator
 Manages the Opus 4.6 agent loop: API calls, tool execution, and state management.
 Uses the synchronous Anthropic client for Streamlit compatibility.
 """

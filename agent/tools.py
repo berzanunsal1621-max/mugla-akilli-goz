@@ -1,5 +1,5 @@
 """
-TARA Agent Tool Definitions & Dispatcher
+Muğla Akıllı Göz Agent Tool Definitions & Dispatcher
 Defines the 11 tools available to the Opus 4.6 agent and routes execution.
 """
 
